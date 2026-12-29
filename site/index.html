@@ -4,7 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="A community presentation about Pi Roam, how it works, and how people build with it.">
+  <meta name="description" content="My girlfriend asked me what Pi Roam was. So I made her slides.">
+  <link rel="canonical" href="https://fishbiscuit.github.io/what-is-pi-roam/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fishbiscuit.github.io/what-is-pi-roam/">
+  <meta property="og:title" content="What is Pi Roam?">
+  <meta property="og:description" content="My girlfriend asked me what Pi Roam was. So I made her slides.">
+  <meta property="og:image" content="https://fishbiscuit.github.io/what-is-pi-roam/assets/what-is-pi-roam-opener-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="My girlfriend asked me what Pi Roam was. So I made her slides. A little illustrated AI character wears a coral jetpack.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@not_qz">
+  <meta name="twitter:title" content="What is Pi Roam?">
+  <meta name="twitter:description" content="My girlfriend asked me what Pi Roam was. So I made her slides.">
+  <meta name="twitter:image" content="https://fishbiscuit.github.io/what-is-pi-roam/assets/what-is-pi-roam-opener-card.jpg">
+  <meta name="twitter:image:alt" content="My girlfriend asked me what Pi Roam was. So I made her slides. A little illustrated AI character wears a coral jetpack.">
   <title>What is Pi Roam?</title>
   <link rel="stylesheet" href="./viewer.css">
   <link rel="stylesheet" href="./native-slides.css">
@@ -12,11 +27,15 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">π</span>Community Slides</a>
-    <nav aria-label="Deck resources" class="site-links">
+    <button type="button" class="chrome-action site-ask" id="ask-pi" aria-controls="pi-panel" aria-expanded="false" aria-label="Ask Pi" title="Ask Pi"><img src="./assets/pi-roam-mark.svg" alt="" width="19" height="19"><span>Ask Pi</span></button>
+    <nav aria-label="Deck actions" class="site-links">
+      <button type="button" class="chrome-action" id="copy-pr-prompt" aria-label="Copy PR prompt" title="Copy PR prompt"><svg aria-hidden="true"><use href="./assets/deck-icons.svg#copy"/></svg><span>Copy PR prompt</span></button>
+      <a class="chrome-action" href="./assets/roam-slides-plugin.zip" download aria-label="Download Slides plugin" title="Download Slides plugin"><svg aria-hidden="true"><use href="./assets/deck-icons.svg#download"/></svg><span>Slides plugin</span></a>
+      <a class="chrome-action" id="contribute-slide" target="_blank" rel="noopener noreferrer" hidden aria-label="Contribute on GitHub" title="Contribute on GitHub"><svg aria-hidden="true"><use href="./assets/deck-icons.svg#pull-request"/></svg><span>Contribute</span></a>
       <details class="details">
-        <summary>Deck links</summary>
+        <summary class="chrome-action" aria-label="Deck links" title="Deck links"><svg aria-hidden="true"><use href="./assets/deck-icons.svg#link"/></svg></summary>
         <div class="share-actions">
+          <a id="slide-source" target="_blank" rel="noopener noreferrer" hidden></a>
           <a id="slide-feedback" target="_blank" rel="noopener noreferrer" hidden>Suggest a change on GitHub</a>
           <a href="./deck.json">Deck JSON</a>
           <a id="repo-link" target="_blank" rel="noopener noreferrer" hidden>GitHub repository</a>
@@ -25,8 +44,8 @@
           <p id="copy-status" class="copy-status" role="status"></p>
         </div>
       </details>
-      <span id="participate" hidden><a id="contribute-slide" target="_blank" rel="noopener noreferrer">Contribute</a></span>
     </nav>
+    <p id="prompt-status" class="prompt-status" role="status"></p>
   </header>
 
   <div class="workbench">
@@ -34,11 +53,16 @@
       <p class="loading" id="status" role="status" hidden></p>
       <noscript><p class="loading">Open <a href="./deck.json">the published deck JSON</a> to read the slides.</p></noscript>
       <div id="native-slides" class="native-slides" aria-label="Published slide editor"></div>
+      <footer class="deck-credit">
+        <span>Made with <span class="credit-heart">♥</span> by fishbiscuit</span>
+        <a href="https://x.com/not_qz" aria-label="Fishbiscuit on X" title="Fishbiscuit on X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./assets/deck-icons.svg#x"/></svg></a>
+        <a href="https://www.linkedin.com/in/qingze-hum/" aria-label="Fishbiscuit on LinkedIn" title="Fishbiscuit on LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./assets/deck-icons.svg#linkedin"/></svg></a>
+      </footer>
     </main>
 
     <aside class="pi-panel" id="pi-panel" aria-labelledby="pi-title" hidden>
       <header class="pi-heading">
-        <span class="panel-mark" aria-hidden="true">π</span>
+        <img class="panel-mark" src="./assets/pi-roam-mark.svg" alt="" width="19" height="19">
         <div>
           <h2 id="pi-title">Ask Pi</h2>
           <p id="pi-slide-context" aria-live="polite"></p>
@@ -46,22 +70,25 @@
         <button type="button" class="close-panel" id="pi-close" aria-label="Close Ask Pi">×</button>
       </header>
 
-      <section class="pi-layout" aria-label="Slide preview">
-        <label for="pi-layout-choice">Slide layout</label>
-        <select id="pi-layout-choice">
-          <option value="split">Split view</option>
-          <option value="notes">Reading notes</option>
-          <option value="poster">Poster</option>
-        </select>
-        <button type="button" id="pi-layout">Preview</button>
-      </section>
-
       <section id="pi-connect" class="pi-connect" aria-labelledby="connect-title">
         <h3 id="connect-title">Ask about the deck</h3>
-        <p>Download Qwen 0.5B (about 300 MB) to run Pi in this browser. Your browser can cache the model for later visits.</p>
+        <p>A small model runs in this browser and reads the slide you’re on. No account. The first download is about 300 MB.</p>
         <button type="button" class="pi-primary" id="pi-start-local">Download local model</button>
       </section>
 
+      <div class="pi-questions" id="pi-questions" aria-label="Try a question" hidden></div>
+      <details class="pi-layout-tools">
+        <summary>Try a different view</summary>
+        <section class="pi-layout" aria-label="Slide preview">
+          <label for="pi-layout-choice">Slide layout</label>
+          <select id="pi-layout-choice">
+            <option value="split">Split view</option>
+            <option value="notes">Reading notes</option>
+            <option value="poster">Poster</option>
+          </select>
+          <button type="button" id="pi-layout">Preview</button>
+        </section>
+      </details>
       <div id="pi-messages" class="pi-messages" role="log" aria-label="Conversation with Pi" aria-live="polite" aria-relevant="additions text"></div>
       <p id="pi-status" class="pi-status" role="status" aria-live="polite"></p>
       <form id="pi-chat" class="pi-chat" hidden>

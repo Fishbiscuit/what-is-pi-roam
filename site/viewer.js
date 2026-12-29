@@ -1,4 +1,5 @@
 import {attachPiPanel} from './pi-panel.js';
+import {contributionPrompt, introGuide} from './ask-pi-guide.js';
 
 const byId = id => document.getElementById(id);
 const status = byId('status');
@@ -56,7 +57,15 @@ function render() {
   if (id !== null && index === -1) window.history.replaceState(null, '', linkFor(slide));
 
   editor.select(slide.id);
-  pi.select(slide, slide.artwork?.src);
+  const guide = Object.hasOwn(introGuide, slide.id) ? introGuide[slide.id] : undefined;
+  pi.select(slide, guide);
+  const sourceLink = byId('slide-source');
+  sourceLink.hidden = !guide?.source;
+  if (guide?.source) {
+    sourceLink.href = guide.source.href;
+    sourceLink.textContent = guide.source.label;
+  }
+  byId('prompt-status').textContent = '';
   copyStatus.textContent = '';
   document.title = slide.title === deck.title ? deck.title : slide.title + ' · ' + deck.title;
   if (repository) {
@@ -86,6 +95,16 @@ async function copyLink(url, label) {
   }
 }
 
+byId('ask-pi').addEventListener('click', pi.open);
+byId('copy-pr-prompt').addEventListener('click', async () => {
+  const feedback = byId('prompt-status');
+  try {
+    await navigator.clipboard.writeText(contributionPrompt);
+    feedback.textContent = 'Prompt copied.';
+  } catch {
+    feedback.textContent = contributionPrompt;
+  }
+});
 window.addEventListener('popstate', render);
 byId('copy-deck').addEventListener('click', () => copyLink(deckUrl, 'Deck JSON link'));
 byId('copy-slide').addEventListener('click', () => copyLink(linkFor(deck.slides[selected]), 'Slide link'));
@@ -106,8 +125,9 @@ async function openDeck() {
       link.href = repository;
       link.hidden = false;
       byId('slide-feedback').hidden = false;
-      byId('contribute-slide').href = repository + '/blob/main/CONTRIBUTING.md';
-      byId('participate').hidden = false;
+      const contribute = byId('contribute-slide');
+      contribute.href = repository + '/blob/main/CONTRIBUTING.md';
+      contribute.hidden = false;
     }
     editor = mountSlides(byId('native-slides'), {deck, select, openPi: pi.open, resetPreview: pi.resetPreview});
     byId('copy-slide').disabled = false;

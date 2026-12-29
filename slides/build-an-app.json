@@ -1,6 +1,9 @@
 {
   "id": "build-an-app",
-  "title": "Plugins turn a Pi into your workspace",
-  "body": "A plugin can add an app, a way to store information or tools your agent can use.\n\nSlides and Docs are two examples.",
-  "doc": "Creators can build a plugin that adds a visible app or gives an agent new tools. A team can share the same app while its members work with their own agents. In this demo, Piphilology supplies the native editing views and GitHub supplies the public review history."
+  "title": "Roam is where you make it yours.",
+  "body": "Tell Pi what you need. It can build an app right beside the chat, with buttons and views that make sense for you.\n\nLim rebuilt his personal workspace, Kin, this way.",
+  "artwork": {
+    "src": "assets/kin.jpg",
+    "alt": "Lim H.’s Kin launcher and Mario Zechner’s post about it"
+  }
 }

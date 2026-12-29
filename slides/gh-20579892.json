@@ -1,5 +1,5 @@
 {
   "id": "gh-20579892",
-  "title": "Try it with your own Pi",
-  "body": "Give your Pi the public deck JSON and ask about a slide.\n\nThen ask it to open the slide link in your deck tab."
+  "title": "What would you make?",
+  "body": "Make one slide about something you built or want to build.\n\nUse your own Pi with the Slides plugin, or copy the prompt and open a pull request on GitHub."
 }

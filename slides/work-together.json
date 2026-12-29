@@ -1,6 +1,5 @@
 {
   "id": "work-together",
-  "title": "People can share the same workspace",
-  "body": "Invite people to work alongside you.\n\nGive each person the access they need for their role.",
-  "doc": "Pi Roam has roles for people using a shared installation. Apps can build more specific rules on top of those roles. For example, the studio behind this deck lets an assigned contributor work on one slide and its Docs section. The public deck is available to anyone. The published edition changes through GitHub review."
+  "title": "How this deck works.",
+  "body": "GitHub repo → GitHub Pages → your tab\nAfter an approved pull request merges, GitHub rebuilds the site and publishes the slides as JSON.\n\nThis slide + your question → Qwen in your tab\nAsk Pi downloads a small model (~300 MB). Your browser runs it on your device, and the chat stays in this tab."
 }

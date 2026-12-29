@@ -1,7 +1,18 @@
 {
   "title": "What is Pi Roam?",
-  "description": "A community introduction to the personal agent, shared workspaces and apps you can build in Pi Roam.",
+  "description": "My girlfriend asked me what Pi Roam was. So I made her slides.",
   "repository": "https://github.com/Fishbiscuit/what-is-pi-roam",
   "publicBase": "https://fishbiscuit.github.io/what-is-pi-roam/",
-  "order": ["what-is-pi-roam", "where-pi-runs", "how-a-session-works", "work-together", "build-an-app", "plugin-map"]
+  "order": [
+    "what-is-pi-roam",
+    "where-pi-runs",
+    "how-a-session-works",
+    "build-an-app",
+    "reading-game",
+    "shared-canvas",
+    "agent-board",
+    "plugin-map",
+    "work-together",
+    "gh-20579892"
+  ]
 }

@@ -1,6 +1,9 @@
 {
   "id": "how-a-session-works",
-  "title": "A conversation can sit beside the work",
-  "body": "Open your agent conversation next to an app.\n\nAsk for a change, inspect the result and decide what to keep.",
-  "doc": "A session has an agent conversation. Roam can place app views beside the conversation, so someone editing a slide can keep the slide visible while working with Pi. The community editor in this demo uses the current slide as the context for a proposed text change. The contributor can accept or reject it."
+  "title": "What’s a harness?",
+  "body": "Dog leash? Wrong harness. Think jetpack.\n\nThe model can suggest a change. The harness gives it tools to open a file, make the change, and check that it worked.",
+  "artwork": {
+    "src": "assets/jetpack.jpg",
+    "alt": "A little AI character wearing a coral jetpack with fabric straps"
+  }
 }
