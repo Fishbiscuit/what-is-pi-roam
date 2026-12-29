@@ -66,7 +66,7 @@ try {
   git(['-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push',
     `https://github.com/${destination}.git`,`HEAD:refs/heads/${branch}`],{stdio:['ignore','ignore','inherit']});
   const url = gh(['pr','create','--repo',repository,'--base','main','--head',owner?branch:`${viewer.login}:${branch}`,
-    '--title',`Slide: ${slide.title}`,'--body',`Proposes ${path} for the next edition. The linked Docs section is included in the same file.`]);
+    '--title',`Slide: ${slide.title}`,'--body',`Proposes ${path} for the next edition.`]);
   console.log(url);
 } catch (error) {
   console.error(`Submission did not finish. If the branch reached GitHub, check ${destination} for ${branch}.`);

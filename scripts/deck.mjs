@@ -12,8 +12,8 @@ export function parseSlide(raw, id, site) {
   const slide = JSON.parse(raw);
   if (!object(slide) || !keysMatch(slide, ['id','title','body','doc','artwork']) ||
       typeof id !== 'string' || id.length > 100 || !slideId.test(id) || slide.id !== id ||
-      !plain(slide.title,140,true) || !plain(slide.body,1400) || !plain(slide.doc,8000)) {
-    throw Error(`Invalid slide source for ${id}. Use id, title, body and doc as plain text.`);
+      !plain(slide.title,140,true) || !plain(slide.body,1400) || (slide.doc!==undefined && !plain(slide.doc,8000))) {
+    throw Error(`Invalid slide source for ${id}. Use id, title and body as plain text.`);
   }
   if (slide.artwork !== undefined) {
     const artwork = slide.artwork;
@@ -44,7 +44,8 @@ export function buildDeck(root,revision) {
   const slides = order.map((id,index)=>{
     const url = new URL(publicBase);
     url.searchParams.set('slide',id);
-    return {...byId.get(id),position:index+1,url:url.href,docUrl:url.href+'#notes'};
+    const {title,body,artwork}=byId.get(id);
+    return {id,title,body,...(artwork ? {artwork} : {}),position:index+1,url:url.href};
   });
   return {schemaVersion:1,title:config.title,description:config.description,repository:config.repository,revision,slides};
 }
