@@ -68,13 +68,13 @@ function nativeSlide(source: PublishedSlide) {
       const lanes = blocks.flatMap(([heading, detail], index) => {
         const y = 142 + index * 111;
         return [{
-          ...object('rect', 43, y, 631, 97), id: source.id + '-lane-' + index,
+          ...object('rect', 43, y, 631, 103), id: source.id + '-lane-' + index,
           fill: index === 0 ? '#ffffff' : '#e0f2ea', stroke: 'transparent',
         }, {
-          ...object('text', 57, y + 9, 602, 32), id: source.id + '-flow-' + index,
+          ...object('text', 57, y + 7, 602, 43), id: source.id + '-flow-' + index,
           text: heading, size: 23, color: '#203047', bold: true,
         }, {
-          ...object('text', 57, y + 43, 602, 47), id: source.id + '-detail-' + index,
+          ...object('text', 57, y + 43, 602, 58), id: source.id + '-detail-' + index,
           text: detail, size: 17, color: '#203047',
         }];
       });
