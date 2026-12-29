@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -50,10 +50,15 @@ async function ensureFork() {
 const destination = await ensureFork();
 const scratch = mkdtempSync(join(tmpdir(),'pi-roam-slide-pr-'));
 const branch = `slide/${id}-${randomUUID().slice(0,8)}`;
-const git = (args,options = {})=>execFileSync('git',args,{cwd:scratch,encoding:'utf8',timeout:30_000,...options}).trim();
+const git = (args,options = {})=>(execFileSync('git',args,{cwd:scratch,encoding:'utf8',timeout:30_000,...options})??'').trim();
 try {
   git(['clone','--quiet','--depth','1','--branch','main',gitHubUrl,'.']);
-  writeFileSync(join(scratch,path),JSON.stringify(slide,null,2)+'\n');
+  const destinationFile = join(scratch,path);
+  if (!slide.artwork && existsSync(destinationFile)) {
+    const previous = parseSlide(readFileSync(destinationFile,'utf8'),id,join(scratch,'site'));
+    if (previous.artwork) slide.artwork=previous.artwork;
+  }
+  writeFileSync(destinationFile,JSON.stringify(slide,null,2)+'\n');
   git(['add','--',path]);
   if (!git(['diff','--cached','--name-only'])) throw Error('This slide already matches the published source.');
   git(['-c',`user.name=${viewer.login}`,'-c',`user.email=${viewer.id}+${viewer.login}@users.noreply.github.com`,

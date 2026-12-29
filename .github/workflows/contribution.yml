@@ -1,16 +1,16 @@
 name: Check slide contribution
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, reopened, synchronize, ready_for_review]
 
 permissions:
   contents: read
   pull-requests: read
-  statuses: write
 
 jobs:
   slide:
+    name: Deck contribution
     runs-on: ubuntu-latest
     steps:
       # Run the reviewed base validator. Read the incoming contribution as JSON data.
@@ -18,7 +18,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      - name: Validate contribution and report on the incoming commit
+      - name: Validate slide source
         run: node scripts/check-pr.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
