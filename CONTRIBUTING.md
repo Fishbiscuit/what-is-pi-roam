@@ -1,14 +1,19 @@
 # Contribute a slide
 
-In the Piphilology Roam studio, sign in with GitHub, open your assigned slide, then click **Contribute**. Review the export in the sidebar and download the JSON. You can send the file and the prepared request to your own Pi. Submitted pull requests are visible to the public.
+Anyone with a GitHub account can propose a new slide or a change to an existing one. Each pull request changes one slide file. You can open as many pull requests as you like.
 
-Each contributor's file is `slides/gh-<numeric GitHub ID>.json`. Keep `id` the same when improving your slide. `title` is the slide heading and `body` is the slide text. A PR needs to add or modify just your slide file. A moderator reviews it before it joins the deck.
+1. Sign in to GitHub, open the repository, and choose **Fork** to make your own copy. [Fishbiscuit/what-is-pi-roam](https://github.com/Fishbiscuit/what-is-pi-roam)
+2. In your fork, open `slides/`. For an existing slide, open its JSON file and click the pencil icon. Keep its filename and `id`. For a new slide, choose **Add file → Create new file** and use a unique lowercase name like `my-roam-example.json`. Match the `id` to the part before `.json`, using letters, numbers and hyphens.
+3. Choose **Commit changes** and create a new branch for your proposal. Open a pull request from that branch into `Fishbiscuit/what-is-pi-roam:main`. Check **Files changed** for your slide, and add a sentence about what you’re proposing. The pull request is public. [Create a pull request from a fork](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
 
-Your Pi can use the file with the helper below from this repository. The helper previews the change by default. With `--submit` it uses your GitHub CLI sign-in, creates a branch in your fork, and opens the PR. You can also put the file in your fork and open the PR using GitHub's interface. [Opening a pull request from a fork](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
+Here’s what `slides/my-roam-example.json` could look like. The `title` and `body` are plain text.
 
-```sh
-node scripts/submit-slide.mjs /path/to/gh-123456.json
-node scripts/submit-slide.mjs /path/to/gh-123456.json --submit
+```json
+{
+  "id": "my-roam-example",
+  "title": "Plan a workshop in Pi Roam",
+  "body": "Keep the agenda and draft materials beside the conversation where you worked on them."
+}
 ```
 
-GitHub publishes the next version of the deck and its JSON after a moderator merges the PR. [Read the published deck](https://fishbiscuit.github.io/what-is-pi-roam/)
+A maintainer reviews each proposal. On a PR you plan to accept, choose **Enable auto-merge** while checks or review are pending. GitHub merges it once **Deck contribution** passes and one maintainer has approved that version. First-time contributors may also need a maintainer to start the workflow. Each merge into `main` rebuilds the public deck and its JSON. [Read the published deck](https://fishbiscuit.github.io/what-is-pi-roam/)

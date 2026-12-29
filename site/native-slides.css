@@ -1,0 +1,154 @@
+.native-slides-shell {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  container: public-slides / inline-size;
+}
+
+/* The public deck links to GitHub for sharing and contributions. */
+[data-native-slides] [aria-label="Access"],
+[data-native-slides] [aria-label="Sharing options"] {
+  display: none;
+}
+[data-native-slides] [data-slides-editor] > div:has(> div > button[aria-label="Access"])
+  > div:has(> button[aria-label="Access"]) {
+  display: none;
+}
+
+[data-native-slides] [data-stage]:has(> [data-native-preview]) > :not([data-native-preview]) {
+  visibility: hidden;
+}
+[data-native-slides] [data-native-preview] {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  container-type: size;
+}
+[data-native-slides] [data-native-preview] > iframe {
+  display: block;
+  width: min(100%, calc((100cqh - 40px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #c8d1d4;
+  background: #fff;
+}
+[data-native-slides] [data-native-preview] > button {
+  border: 1px solid #c8d1d4;
+  background: #fff;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+/* The Pi panel can leave a narrow desktop pane while the browser itself is wide. */
+@media (min-width: 570px) {
+  @container public-slides (min-width: 400px) and (max-width: 740px) {
+    [data-native-slides] [data-slides-editor] > div:has([data-menu]) {
+      display: grid !important;
+      grid-template: 30px auto / 32px minmax(0, 1fr) auto;
+      gap: 0 7px;
+      height: auto;
+      padding: 4px 8px;
+    }
+    [data-native-slides] [data-slides-editor] > div:has([data-menu]) > div:has([data-menu]) {
+      display: contents;
+    }
+    [data-native-slides] div:has(> input[aria-label="Presentation name"]) {
+      grid-area: 1 / 2;
+      min-width: 0;
+    }
+    [data-native-slides] input[aria-label="Presentation name"] {
+      min-width: 0;
+      max-width: calc(100% - 28px);
+    }
+    [data-native-slides] div:has(> input[aria-label="Presentation name"]) > :is(small, button[aria-label="Star"], button[aria-label="Move"]) {
+      display: none;
+    }
+    [data-native-slides] div:has(> [data-menu]) {
+      grid-area: 2 / 2 / 3 / 4;
+      margin-left: -4px;
+    }
+    [data-native-slides] [data-menu] {
+      padding-inline: 4px;
+      font-size: 12px;
+    }
+    [data-native-slides] [data-slides-editor] > div:has([data-menu]) > div:has(> button[aria-label="Ask Pi"]) {
+      grid-area: 1 / 3;
+      align-self: center;
+      gap: 3px;
+      margin: 0;
+    }
+    [data-native-slides] div:has(> button[aria-label="Slideshow options"]),
+    [data-native-slides] div:has(> div > button[aria-label="Slideshow options"]) > button[aria-label="Ask Pi"] {
+      height: 28px;
+    }
+    [data-native-slides] button[aria-label="Slideshow"] { padding-inline: 8px; }
+    [data-native-slides] [aria-label="Slides toolbar"] {
+      display: flex !important;
+      height: 36px;
+      margin-inline: 7px;
+      padding-inline: 6px;
+      scrollbar-width: thin;
+    }
+    [data-native-slides] [aria-label="Slides toolbar"] button {
+      min-width: 25px;
+      padding-inline: 4px;
+    }
+    [data-native-slides] [aria-label="Magnification"] { gap: 4px; }
+    [data-native-slides] [data-mobile-bar] { display: none; }
+
+    [data-native-slides] [data-grid="false"] {
+      --edge: 7px;
+      --strip: clamp(88px, 18cqw, 132px);
+      display: grid;
+    }
+    [data-native-slides] [data-grid="false"][data-strip="false"] { --strip: 34px; }
+    [data-native-slides] [data-grid="false"] > div:has(> [aria-label="Filmstrip"]) {
+      order: 0;
+      flex-direction: column;
+      height: auto;
+      background: transparent;
+    }
+    [data-native-slides] [data-grid="false"] [aria-label="Filmstrip"] {
+      display: block;
+      padding: 13px 6px;
+    }
+    [data-native-slides] [data-grid="false"] [data-slide-index] {
+      width: 100%;
+      margin: 0 0 7px;
+      gap: 5px;
+    }
+    [data-native-slides] [data-grid="false"] [data-slide-index] small {
+      position: static;
+      width: 15px;
+      font-size: 12px;
+      text-align: right;
+    }
+    [data-native-slides] [data-grid="false"] [data-slide-index] > div {
+      width: calc(100% - 22px);
+    }
+    [data-native-slides] [data-grid] > div:has([data-stage]) {
+      padding: 0 0 8px 5px;
+    }
+    [data-native-slides] [data-ruler] {
+      margin-top: 12px;
+      padding: 4px 4px 6px;
+    }
+    [data-native-slides] div:has(> button[aria-label="Grid view"]) {
+      gap: 3px;
+      padding: 4px 5px;
+    }
+    [data-native-slides] button:is([aria-label="Grid view"], [aria-label="Show filmstrip"]) {
+      display: inline-flex;
+      min-width: 24px;
+    }
+    [data-native-slides] div:has(> button[aria-label="Grid view"]) > button[aria-label="Add slide"] {
+      display: none;
+    }
+  }
+}

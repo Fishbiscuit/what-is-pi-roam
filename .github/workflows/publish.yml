@@ -20,7 +20,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      - run: npm ci --ignore-scripts
       - run: node scripts/build.mjs dist
+        env:
+          REQUIRE_NATIVE_SLIDES: "1"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

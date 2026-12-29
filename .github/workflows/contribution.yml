@@ -8,12 +8,17 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  group: slide-contribution-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   slide:
     name: Deck contribution
     runs-on: ubuntu-latest
     steps:
-      # Run the reviewed base validator. Read the incoming contribution as JSON data.
+      # The PR workflow has a read-only token. Execute the validator from the
+      # reviewed base and use GitHub's API to read the contribution as data.
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.base.sha }}
