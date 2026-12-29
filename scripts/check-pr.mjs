@@ -7,23 +7,18 @@ const token = process.env.GITHUB_TOKEN;
 const base = repository.full_name;
 const head = pr.head.sha;
 const site = fileURLToPath(new URL('../site/',import.meta.url));
-const context = 'deck/contribution';
 const owner = pr.user.id === repository.owner.id;
 const authorFile = `slides/gh-${pr.user.id}.json`;
 
-async function api(path, input) {
+async function api(path) {
   const response = await fetch('https://api.github.com'+path,{
-    method:input?'POST':'GET',
-    headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`,
-      ...(input?{'Content-Type':'application/json'}:{})},
-    ...(input?{body:JSON.stringify(input)}:{}),
+    headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`},
     redirect:'error',signal:AbortSignal.timeout(15_000),
   });
   if (!response.ok) throw Error(`GitHub returned HTTP ${response.status}.`);
   return response.json();
 }
 
-let state = 'success';
 try {
   const files = await api(`/repos/${base}/pulls/${pr.number}/files?per_page=100`);
   if (!owner && (pr.changed_files!==1 || files.length!==1 || files[0].filename!==authorFile ||
@@ -41,12 +36,8 @@ try {
     }
     parseSlide(Buffer.from(source.content,'base64').toString('utf8'),id,site);
   }
+  console.log('The slide contribution matches the repository rules.');
 } catch (error) {
   console.error(error.message);
-  state = 'failure';
+  process.exitCode=1;
 }
-
-await api(`/repos/${base}/statuses/${head}`,{state,context,description:state==='success'
-  ? 'Slide contribution matches the repository rules'
-  : 'Slide contribution needs review or a corrected file'});
-if (state==='failure') process.exitCode=1;
