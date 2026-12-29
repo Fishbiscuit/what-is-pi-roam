@@ -1,6 +1,5 @@
 {
   "id": "gh-20579892",
   "title": "Try it with your own Pi",
-  "body": "Give your Pi the public deck JSON and ask about a slide.\n\nThen ask it to open the slide link in your deck tab.",
-  "doc": "The public JSON carries the title, slide text, detailed Docs and a link for each slide. Give it to a Pi with web access and ask where Pi Roam runs or how a session works. Ask it to cite the slide link. If your agent can also control your browser, ask it to open that link in your own deck tab. It changes the slide in that tab only. Question answering and navigation use the published edition."
+  "body": "Give your Pi the public deck JSON and ask about a slide.\n\nThen ask it to open the slide link in your deck tab."
 }
