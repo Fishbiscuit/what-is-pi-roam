@@ -16,6 +16,7 @@ const assetRoot = new URL('./assets/', deckUrl);
 let deck;
 let selected = -1;
 let slideLinks = [];
+let repository;
 
 function readDeck(value) {
   const isSlide = slide => slide && typeof slide.id === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(slide.id) &&
@@ -121,6 +122,14 @@ function render() {
   progress.value = selected + 1;
   copyStatus.textContent = '';
   document.title = slide.title === deck.title ? deck.title : `${slide.title} · ${deck.title}`;
+  if (repository) {
+    const feedback = new URL(repository + '/issues/new');
+    const slideLink = new URL('./', deckUrl);
+    slideLink.searchParams.set('slide', slide.id);
+    feedback.searchParams.set('title', `Slide feedback: ${slide.title}`);
+    feedback.searchParams.set('body', `Slide: ${slideLink.href}\nPublished revision: ${deck.revision}\n\nComment or suggested change:\n`);
+    byId('slide-feedback').href = feedback.href;
+  }
 
   if (previous !== selected) {
     stage.classList.remove('is-changing');
@@ -174,11 +183,13 @@ async function openDeck() {
     if (!response.ok) throw new Error('Deck unavailable');
     deck = readDeck(await response.json());
     byId('deck-title').textContent = deck.title;
-    const repository = repositoryUrl(deck.repository);
+    repository = repositoryUrl(deck.repository)?.replace(/\/$/, '');
     if (repository) {
       const link = byId('repo-link');
       link.href = repository;
       link.hidden = false;
+      byId('contribute-slide').href = repository + '/blob/main/CONTRIBUTING.md';
+      byId('participate').hidden = false;
     }
     addIndex();
     status.hidden = true;
