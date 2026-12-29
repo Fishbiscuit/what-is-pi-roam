@@ -1,0 +1,7 @@
+{
+  "title": "What is Pi Roam?",
+  "description": "A community introduction to the personal agent, shared workspaces and apps you can build in Pi Roam.",
+  "repository": "https://github.com/Fishbiscuit/what-is-pi-roam",
+  "publicBase": "https://fishbiscuit.github.io/what-is-pi-roam/",
+  "order": ["what-is-pi-roam", "where-pi-runs", "how-a-session-works", "work-together", "build-an-app", "plugin-map"]
+}

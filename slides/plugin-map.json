@@ -1,0 +1,7 @@
+{
+  "id": "plugin-map",
+  "title": "Explore one example",
+  "body": "The Plugin Map helps you discover what people are building for Pi Roam.\n\nEach hexagon leads to a plugin and its source.",
+  "doc": "Fishbiscuit built the Plugin Map to make the Pi Roam ecosystem easier to browse. Use it to explore categories, look at dependencies and follow a plugin through to its source. The catalogue is one way to see how an open agent platform grows through other people's work.",
+  "artwork": {"src":"assets/plugin-map.jpg","alt":"The Pi Roam plugin map arranged as a field of coloured hexagons"}
+}

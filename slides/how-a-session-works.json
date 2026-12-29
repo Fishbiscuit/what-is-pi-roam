@@ -1,0 +1,6 @@
+{
+  "id": "how-a-session-works",
+  "title": "A conversation can sit beside the work",
+  "body": "Open your agent conversation next to an app.\n\nAsk for a change, inspect the result and decide what to keep.",
+  "doc": "A session has an agent conversation. Roam can place app views beside the conversation, so someone editing a slide can keep the slide visible while working with Pi. The community editor in this demo uses the current slide as the context for a proposed text change. The contributor can accept or reject it."
+}

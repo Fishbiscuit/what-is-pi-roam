@@ -1,0 +1,6 @@
+{
+  "id": "build-an-app",
+  "title": "Plugins turn a Pi into your workspace",
+  "body": "A plugin can add an app, a way to store information or tools your agent can use.\n\nSlides and Docs are two examples.",
+  "doc": "Creators can build a plugin that adds a visible app or gives an agent new tools. A team can share the same app while its members work with their own agents. In this demo, Piphilology supplies the native editing views and GitHub supplies the public review history."
+}
