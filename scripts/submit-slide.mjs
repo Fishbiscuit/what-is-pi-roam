@@ -20,7 +20,6 @@ const gh = (args,options = {})=>execFileSync('gh',args,{encoding:'utf8',timeout:
 const viewer = JSON.parse(gh(['api','user','--jq','{login,id}']));
 if (!/^[a-zA-Z0-9-]+$/.test(viewer.login) || !Number.isSafeInteger(viewer.id)) throw Error('GitHub sign-in is required.');
 const owner = viewer.login.toLowerCase()==='fishbiscuit';
-if (!owner && id!==`gh-${viewer.id}`) throw Error(`This GitHub account contributes through gh-${viewer.id}.json.`);
 const path = `slides/${id}.json`;
 console.log(`${path} will be submitted to ${repository} as ${viewer.login}.\n${JSON.stringify(slide,null,2)}`);
 if (mode !== '--submit') process.exit(0);

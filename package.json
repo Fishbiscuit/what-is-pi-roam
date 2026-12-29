@@ -1,0 +1,13 @@
+{
+  "name": "what-is-pi-roam",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

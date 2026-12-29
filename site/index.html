@@ -7,60 +7,70 @@
   <meta name="description" content="A community presentation about Pi Roam, how it works, and how people build with it.">
   <title>What is Pi Roam?</title>
   <link rel="stylesheet" href="./viewer.css">
+  <link rel="stylesheet" href="./native-slides.css">
   <script src="./viewer.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span><span id="deck-title">What is Pi Roam?</span></a>
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">π</span>Community Slides</a>
     <nav aria-label="Deck resources" class="site-links">
-      <a href="./deck.json">Deck JSON</a>
-      <a id="repo-link" hidden>GitHub</a>
+      <details class="details">
+        <summary>Deck links</summary>
+        <div class="share-actions">
+          <a id="slide-feedback" target="_blank" rel="noopener noreferrer" hidden>Suggest a change on GitHub</a>
+          <a href="./deck.json">Deck JSON</a>
+          <a id="repo-link" target="_blank" rel="noopener noreferrer" hidden>GitHub repository</a>
+          <button type="button" id="copy-deck">Copy deck JSON link</button>
+          <button type="button" id="copy-slide" disabled>Copy current slide link</button>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </div>
+      </details>
+      <span id="participate" hidden><a id="contribute-slide" target="_blank" rel="noopener noreferrer">Contribute</a></span>
     </nav>
   </header>
 
-  <main class="reader" aria-label="Presentation">
-    <p class="loading" id="status" role="status" hidden></p>
-    <noscript><p class="loading">Open <a href="./deck.json">the published deck JSON</a> to read the slides.</p></noscript>
-    <section class="presentation" id="presentation" hidden>
-      <nav class="index" aria-label="Slides">
-        <h2>Slides</h2>
-        <ol id="slide-list"></ol>
-      </nav>
-      <section class="workspace" aria-label="Current slide">
-        <div class="compact-index">
-          <label for="slide-picker">Slide</label>
-          <select id="slide-picker"></select>
+  <div class="workbench">
+    <main class="reader" aria-label="Presentation">
+      <p class="loading" id="status" role="status" hidden></p>
+      <noscript><p class="loading">Open <a href="./deck.json">the published deck JSON</a> to read the slides.</p></noscript>
+      <div id="native-slides" class="native-slides" aria-label="Published slide editor"></div>
+    </main>
+
+    <aside class="pi-panel" id="pi-panel" aria-labelledby="pi-title" hidden>
+      <header class="pi-heading">
+        <span class="panel-mark" aria-hidden="true">π</span>
+        <div>
+          <h2 id="pi-title">Ask Pi</h2>
+          <p id="pi-slide-context" aria-live="polite"></p>
         </div>
-        <article class="slide" id="slide" aria-labelledby="slide-title">
-          <div class="slide-copy">
-            <h1 id="slide-title" tabindex="-1"></h1>
-            <p id="slide-body"></p>
-          </div>
-          <figure id="artwork" hidden><img id="slide-image" alt="" decoding="async"></figure>
-        </article>
-        <div class="transport" aria-label="Presentation controls">
-          <button type="button" id="prev" class="nav-button" aria-label="Previous slide"><span aria-hidden="true">←</span> <span class="nav-text">Previous</span></button>
-          <span id="slide-position" class="position" aria-live="polite"></span>
-          <button type="button" id="next" class="nav-button" aria-label="Next slide"><span class="nav-text">Next</span> <span aria-hidden="true">→</span></button>
-          <progress id="deck-progress" aria-label="Slide progress"></progress>
-        </div>
-        <section class="reader-tools" aria-label="Read and share">
-          <div id="participate" class="share-actions" hidden aria-label="Contribute to this deck">
-            <a id="slide-feedback" target="_blank" rel="noopener noreferrer">Comment or suggest on GitHub</a>
-            <a id="contribute-slide" target="_blank" rel="noopener noreferrer">Contribute a slide</a>
-          </div>
-          <details class="details">
-            <summary>Use with Pi</summary>
-            <p>Give your Pi the deck JSON link to ask about the presentation. Ask it to open a slide’s link in this browser tab to navigate here.</p>
-            <div class="share-actions">
-              <button type="button" id="copy-deck">Copy deck JSON link</button>
-              <button type="button" id="copy-slide">Copy current slide link</button>
-            </div>
-            <p id="copy-status" class="copy-status" role="status"></p>
-          </details>
-        </section>
+        <button type="button" class="close-panel" id="pi-close" aria-label="Close Ask Pi">×</button>
+      </header>
+
+      <section class="pi-layout" aria-label="Slide preview">
+        <label for="pi-layout-choice">Slide layout</label>
+        <select id="pi-layout-choice">
+          <option value="split">Split view</option>
+          <option value="notes">Reading notes</option>
+          <option value="poster">Poster</option>
+        </select>
+        <button type="button" id="pi-layout">Preview</button>
       </section>
-    </section>
-  </main>
+
+      <section id="pi-connect" class="pi-connect" aria-labelledby="connect-title">
+        <h3 id="connect-title">Ask about the deck</h3>
+        <p>Download Qwen 0.5B (about 300 MB) to run Pi in this browser. Your browser can cache the model for later visits.</p>
+        <button type="button" class="pi-primary" id="pi-start-local">Download local model</button>
+      </section>
+
+      <div id="pi-messages" class="pi-messages" role="log" aria-label="Conversation with Pi" aria-live="polite" aria-relevant="additions text"></div>
+      <p id="pi-status" class="pi-status" role="status" aria-live="polite"></p>
+      <form id="pi-chat" class="pi-chat" hidden>
+        <label for="pi-prompt">Message Pi</label>
+        <textarea id="pi-prompt" rows="3" maxlength="550" placeholder="Ask about this slide or try a different view…"></textarea>
+        <button type="submit" class="pi-primary" id="pi-send">Send</button>
+      </form>
+      <button type="button" class="pi-disconnect" id="pi-disconnect" hidden>Stop local model</button>
+    </aside>
+  </div>
 </body>
 </html>
