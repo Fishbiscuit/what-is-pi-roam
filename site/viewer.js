@@ -5,7 +5,6 @@ const stage = byId('slide');
 const heading = byId('slide-title');
 const artwork = byId('artwork');
 const image = byId('slide-image');
-const docs = byId('notes');
 const list = byId('slide-list');
 const picker = byId('slide-picker');
 const prev = byId('prev');
@@ -17,7 +16,6 @@ const assetRoot = new URL('./assets/', deckUrl);
 let deck;
 let selected = -1;
 let slideLinks = [];
-let linkedDocs = false;
 
 function readDeck(value) {
   const isSlide = slide => slide && typeof slide.id === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(slide.id) &&
@@ -109,13 +107,6 @@ function render() {
     image.alt = '';
   }
 
-  const chapter = typeof slide.doc === 'string' ? slide.doc : '';
-  byId('slide-doc').textContent = chapter;
-  docs.hidden = !chapter.trim();
-  const wantsDocs = url.hash === '#notes';
-  const changed = previous !== selected || linkedDocs !== wantsDocs;
-  if (changed) docs.open = wantsDocs && !docs.hidden;
-  linkedDocs = wantsDocs;
 
   slideLinks.forEach((anchor, index) => {
     if (index === selected) anchor.setAttribute('aria-current', 'page');
@@ -134,9 +125,6 @@ function render() {
   if (previous !== selected) {
     stage.classList.remove('is-changing');
     window.requestAnimationFrame(() => stage.classList.add('is-changing'));
-  }
-  if (changed && wantsDocs && !docs.hidden) {
-    window.requestAnimationFrame(() => docs.scrollIntoView({block: 'nearest'}));
   }
 }
 
