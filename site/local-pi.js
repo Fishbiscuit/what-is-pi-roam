@@ -70,12 +70,12 @@ export function createLocalPi({ onProgress = () => {} } = {}) {
     return loading;
   }
 
-  async function reply({ slide, messages }) {
+  async function complete(type, payload) {
     if (!loaded) throw new Error('Load on-device Pi before asking a question.');
     if (replying) throw new Error('On-device Pi is still answering the previous question.');
     replying = true;
     try {
-      return await send('reply', { slide, messages });
+      return await send(type, payload);
     } finally {
       replying = false;
     }
@@ -86,5 +86,10 @@ export function createLocalPi({ onProgress = () => {} } = {}) {
     stop(new DOMException('On-device Pi was cancelled.', 'AbortError'));
   }
 
-  return { load, reply, close };
+  return {
+    load,
+    reply: payload => complete('reply', payload),
+    chooseView: text => complete('choose-view', {text}),
+    close,
+  };
 }

@@ -11,7 +11,7 @@ let editor;
 let selected = -1;
 let repository;
 
-const pi = attachPiPanel({showPreview: html => editor?.showPreview(html)});
+const pi = attachPiPanel({showPreview: view => editor?.showPreview(view)});
 
 function artworkUrl(src) {
   if (typeof src !== 'string') return;

@@ -1,7 +1,7 @@
 {
   "id": "plugin-map",
   "title": "The age of personal software.",
-  "body": "I wanted to see what people were making, so I built a map.\n\nAnd when my girlfriend wanted an explanation, I made an app for an audience of one.",
+  "body": "I wanted to see what people were making, so I built a map.\n\nPeople were asking what Pi Roam was, so I built a deck they could talk to.",
   "artwork": {
     "src": "assets/plugin-map.jpg",
     "alt": "The Fishbiscuit map of Pi Roam plugins in colored hexagons"
