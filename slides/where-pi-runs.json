@@ -1,6 +1,5 @@
 {
   "id": "where-pi-runs",
-  "title": "Your Pi runs on a machine you choose",
-  "body": "Open the same Pi from your desktop, browser or phone.\n\nKeep it on your computer or run it on a server you control.",
-  "doc": "A Pi Roam installation has its own server and data. It can run on a laptop or an always-on host. Radius Roaming can connect your devices to that server. You can also use your own network setup. When a contributor uses their own agent on this deck, their Pi uses the model they configured."
+  "title": "First there was Pi.",
+  "body": "Mario Zechner made Pi, a small open-source tool for coding with AI in the terminal.\n\nMario joined Earendil, co-founded by Armin Ronacher and Colin Hanna. The team built Pi Roam on the same ideas."
 }

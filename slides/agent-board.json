@@ -1,0 +1,9 @@
+{
+  "id": "agent-board",
+  "title": "A board that hands out work.",
+  "body": "Armin Ronacher made a board that sends tasks to agents.\n\nStart a card. Pi picks up the work.",
+  "artwork": {
+    "src": "assets/pi-roam-x-agent-board.jpg",
+    "alt": "Armin Ronacher’s original X post with the Pi Roam agent-board walkthrough thumbnail"
+  }
+}

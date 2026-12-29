@@ -49,6 +49,7 @@ function previewDocument({html, css}, artwork) {
 export function attachPiPanel({showPreview}) {
   const get = id => document.getElementById(id);
   const panel = get('pi-panel'), close = get('pi-close');
+  const opener = get('ask-pi'), questions = get('pi-questions');
   const connect = get('pi-connect'), start = get('pi-start-local'), stop = get('pi-disconnect');
   const layout = get('pi-layout'), layoutChoice = get('pi-layout-choice');
   const form = get('pi-chat'), prompt = get('pi-prompt'), send = get('pi-send'), log = get('pi-messages');
@@ -85,6 +86,7 @@ export function attachPiPanel({showPreview}) {
     prompt.disabled = !!pending;
     send.disabled = !!pending || !prompt.value.trim();
     layout.disabled = !active;
+    for (const button of questions.children) button.disabled = !!pending;
   }
 
   function showLayout(config) {
@@ -125,12 +127,14 @@ export function attachPiPanel({showPreview}) {
     if (!panel.hidden) return;
     previousFocus = document.activeElement;
     panel.hidden = false;
+    opener.setAttribute('aria-expanded', 'true');
     close.focus();
     sync();
   }
 
   close.addEventListener('click', () => {
     panel.hidden = true;
+    opener.setAttribute('aria-expanded', 'false');
     if (previousFocus?.isConnected) previousFocus.focus({preventScroll: true});
   });
   panel.addEventListener('keydown', event => {
@@ -176,7 +180,7 @@ export function attachPiPanel({showPreview}) {
     try {
       const config = layoutRequest(text, views.get(current.id));
       const answer = config ? {text: 'I opened the ' + showLayout(config).toLowerCase() + ' preview.'}
-        : await client.reply({slide: {id: current.id, title: current.title, body: current.body}, messages: [...thread.slice(-4), user]});
+        : await client.reply({slide: {id: current.id, title: current.title, body: current.body, facts: current.guide?.facts}, messages: [...thread.slice(-4), user]});
       if (local !== client) return;
       const message = {role: 'assistant', content: answer.text || 'The local model returned an empty reply.'};
       threads.set(current.id, [...thread, user, message].slice(-24));
@@ -198,11 +202,25 @@ export function attachPiPanel({showPreview}) {
   return {
     open,
     resetPreview,
-    select(page, src) {
+    select(page, guide) {
       if (active?.id === page.id) return;
-      active = {...page, artwork: src && {src, alt: page.artwork?.alt || ''}};
+      active = {...page, guide};
       contextLabel.textContent = page.title;
       prompt.value = '';
+      questions.replaceChildren();
+      for (const question of guide?.questions ?? []) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = question;
+        button.addEventListener('click', () => {
+          prompt.value = question;
+          sync();
+          if (state === 'ready') prompt.focus();
+          else if (state === 'idle') start.focus();
+        });
+        questions.append(button);
+      }
+      questions.hidden = !questions.childElementCount;
       if (state === 'ready') status.textContent = pending ? 'Pi is finishing a reply for another slide.' : '';
       drawMessages();
       drawPreview();

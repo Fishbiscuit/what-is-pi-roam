@@ -1,0 +1,9 @@
+{
+  "id": "shared-canvas",
+  "title": "Two people, one canvas.",
+  "body": "Mario Zechner and Lucas Meijer worked on the same canvas.\n\nThey could see each other’s cursors as they moved around.",
+  "artwork": {
+    "src": "assets/pi-roam-x-shared-canvas.jpg",
+    "alt": "Mario Zechner’s original X post with a still of the shared canvas"
+  }
+}

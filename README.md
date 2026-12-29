@@ -1,6 +1,6 @@
 # What is Pi Roam?
 
-A community deck about what Pi Roam is, where it runs, how people share work, and what they can build together. The Plugin Map is one example.
+My girlfriend asked me what Pi Roam was. So I made her slides.
 
 - [Read the deck](https://fishbiscuit.github.io/what-is-pi-roam/)
 - [Public deck JSON for Pi](https://fishbiscuit.github.io/what-is-pi-roam/deck.json)
@@ -8,7 +8,7 @@ A community deck about what Pi Roam is, where it runs, how people share work, an
 
 ## Read with your Pi
 
-Open **Ask Pi** to preview a different view of the current slide. On browsers with WebGPU and 16-bit shader support, select **Download local model** to ask questions about the slide without an account. The first run downloads about 300 MB and runs Qwen in the tab. Chat and view changes are temporary. Contributions to the published deck go through GitHub.
+Open **Ask Pi** from the first slide and pick a starter question. On browsers with WebGPU and 16-bit shader support, select **Download local model** to ask questions about the slide without an account. The first run downloads about 300 MB and runs Qwen in the tab. Chat and view changes are temporary. The top bar links to the optional Roam Slides plugin and a copyable prompt for proposing a slide on GitHub.
 
 The browser deck uses Piphilology’s native Slides editor for the menus, toolbar, filmstrip, canvas and slideshow. The published deck opens in read-only mode.
 
@@ -31,3 +31,5 @@ python3 -m http.server --bind 127.0.0.1 --directory dist 8787
 About Pi Roam. [Pi Roam](https://pi.dev/roam) · [Roles, sessions and plugins](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/pi-roam.md) · [Radius Roaming](https://radius.earendil.com/docs/roaming)
 
 Plugin Map example and artwork by Fishbiscuit. [Pi Roam Plugin Map](https://lab.fishbiscuit.me/pi-roam-map/)
+
+Kin screenshot from Lim H.’s demo and Mario Zechner’s quote post. [Lim H.](https://x.com/limdauto/status/2135557969341268197) · [Mario Zechner](https://x.com/badlogicgames/status/2135571269596893351)

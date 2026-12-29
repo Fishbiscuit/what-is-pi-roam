@@ -1,6 +1,5 @@
 {
   "id": "what-is-pi-roam",
-  "title": "What is Pi Roam?",
-  "body": "Pi Roam is a workspace for people, their agents and the apps they build together.\n\nThis deck is one of those apps.",
-  "doc": "Pi Roam brings the Pi agent into a workspace you can use from a desktop or browser. A single workspace can hold conversations, apps and records with different roles for the people who use it. This deck is a small example. Everyone can read the published edition and contributors can draft a slide for review."
+  "title": "My girlfriend asked me what Pi Roam was.",
+  "body": "So I made her slides.\n\nClick the Pi logo at the top left. Choose Download local model, then ask a question."
 }

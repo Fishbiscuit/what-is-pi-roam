@@ -46,7 +46,7 @@
 }
 
 /* The Pi panel can leave a narrow desktop pane while the browser itself is wide. */
-@media (min-width: 570px) {
+@media (min-width: 500px) {
   @container public-slides (min-width: 400px) and (max-width: 740px) {
     [data-native-slides] [data-slides-editor] > div:has([data-menu]) {
       display: grid !important;
