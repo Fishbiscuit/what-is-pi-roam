@@ -38,8 +38,8 @@ export const introGuide = {
     source: {label: 'Explore the Plugin Map', href: 'https://lab.fishbiscuit.me/pi-roam-map/'},
   },
   'work-together': {
-    facts: 'After a pull request is merged, GitHub Pages publishes the updated deck as JSON.\nAsk Pi runs Qwen on the visitor’s device in their browser. It uses the current slide and the visitor’s question. The chat stays in this tab.',
-    questions: ['Where do Ask Pi replies run?', 'What happens when a pull request is merged?'],
+    facts: 'The deck publishes slide files as JSON so Pi can read them. GitHub Pages updates the deck after a pull request is merged.\nQwen runs in the browser and can switch prepared views.\nIn Pi Roam, ask your Pi to build a board beside the chat and give it controls it can change.',
+    questions: ['Where do Ask Pi replies run?', 'What could I build in my own Pi Roam?'],
   },
   'gh-20579892': {
     facts: 'Anyone with GitHub can propose one slide per pull request, as many pull requests as they want. The downloadable Roam plugin lets you work on a slide with your own Pi. The copyable prompt also works with another coding agent. A maintainer reviews the proposal before it can go live.',

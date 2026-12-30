@@ -1,6 +1,6 @@
 # What is Pi Roam?
 
-My girlfriend asked me what Pi Roam was. So I made her slides.
+This deck is for everyone who’s been asking, “What is Pi Roam?” You can ask the deck, too.
 
 - [Read the deck](https://fishbiscuit.github.io/what-is-pi-roam/)
 - [Public deck JSON for Pi](https://fishbiscuit.github.io/what-is-pi-roam/deck.json)

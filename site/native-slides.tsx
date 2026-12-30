@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom';
 import {createRoot} from 'react-dom/client';
 import Editor from '@native-slides/Editor';
 import {newSlide, object} from '@native-slides/model';
+import {themeTokens} from './local-layout.js';
 import './native-slides.css';
 
 type PublishedSlide = {
@@ -12,6 +13,7 @@ type PublishedSlide = {
   artwork?: {src: string; alt: string};
 };
 type PublishedDeck = {title: string; slides: PublishedSlide[]};
+type ViewPreview = {html: string | null; tone: keyof typeof themeTokens; motion: boolean};
 type MountOptions = {
   deck: PublishedDeck;
   select: (id: string) => void;
@@ -52,30 +54,45 @@ function nativeSlide(source: PublishedSlide) {
     Object.assign(page, {transition: scene.transition});
     Object.assign(title, {
       y: 63, h: 122, size: 48, font: 'Georgia', bold: true, color: scene.ink,
-      ...(source.id === 'what-is-pi-roam' ? {size: 49, h: 144} : {}),
     });
     Object.assign(body, {y: 213, size: 22, color: scene.ink, spacing: 1.24});
-    if (source.id === 'what-is-pi-roam') Object.assign(body, {y: 234, size: 22});
     page.objects.push({
       ...object('rect', 45, 39, 40, 4), id: source.id + '-accent',
       fill: scene.accent, stroke: 'transparent',
     });
   }
+  if (source.id === 'what-is-pi-roam') {
+    const [invitation, directions] = source.body.split('\n\n');
+    if (invitation && directions) {
+      Object.assign(title, {y: 55, h: 182, size: 43});
+      Object.assign(body, {text: invitation, y: 253, h: 51, size: 28});
+      page.objects.push({
+        ...object('image', 45, 328, 30, 30),
+        id: source.id + '-logo',
+        src: new URL('./assets/pi-roam-mark.svg', import.meta.url).href,
+        text: 'Pi Roam logo', stroke: 'transparent',
+      }, {
+        ...object('text', 83, 319, 575, 49),
+        id: source.id + '-directions', text: directions,
+        color: '#203047', size: 20, valign: 'middle',
+      });
+    }
+  }
   if (source.id === 'work-together') {
     const blocks = source.body.split('\n\n').map(block => block.split('\n'));
-    if (blocks.length === 2 && blocks.every(block => block.length === 2)) {
-      Object.assign(title, {y: 59, h: 76, size: 46});
+    if (blocks.length === 3 && blocks.every(block => block.length === 2)) {
+      Object.assign(title, {y: 50, h: 68, size: 44});
       const lanes = blocks.flatMap(([heading, detail], index) => {
-        const y = 142 + index * 111;
+        const y = 119 + index * 87;
         return [{
-          ...object('rect', 43, y, 631, 103), id: source.id + '-lane-' + index,
-          fill: index === 0 ? '#ffffff' : '#e0f2ea', stroke: 'transparent',
+          ...object('rect', 43, y, 631, 80), id: source.id + '-lane-' + index,
+          fill: ['#ffffff', '#e0f2ea', '#fff3e5'][index], stroke: 'transparent',
         }, {
-          ...object('text', 57, y + 7, 602, 43), id: source.id + '-flow-' + index,
-          text: heading, size: 23, color: '#203047', bold: true,
+          ...object('text', 57, y + 2, 602, 41), id: source.id + '-flow-' + index,
+          text: heading, size: 20, color: '#203047', bold: true,
         }, {
-          ...object('text', 57, y + 43, 602, 58), id: source.id + '-detail-' + index,
-          text: detail, size: 17, color: '#203047',
+          ...object('text', 57, y + 33, 602, 49), id: source.id + '-detail-' + index,
+          text: detail, size: 15, color: '#203047',
         }];
       });
       page.objects.splice(1, 1, ...lanes);
@@ -99,6 +116,27 @@ function nativeSlide(source: PublishedSlide) {
   return page;
 }
 
+function previewDeck(deck, active, preview: ViewPreview | null) {
+  if (!preview || (preview.tone === 'light' && !preview.motion)) return deck;
+  const palette = preview.tone === 'light' ? null : themeTokens[preview.tone];
+  return {...deck, slides: deck.slides.map(slide => {
+    if (slide.id !== active) return slide;
+    return {
+      ...slide,
+      ...(preview.motion ? {transition: 'Party'} : {}),
+      ...(palette ? {
+        background: palette.paper,
+        objects: slide.objects.map(box => {
+          if (box.kind === 'text') return {...box, color: palette.ink};
+          if (box.id.endsWith('-accent')) return {...box, fill: palette.accent};
+          if (box.id.includes('-lane-')) return {...box, fill: palette.panel};
+          return box;
+        }),
+      } : {}),
+    };
+  })};
+}
+
 function NativeDeck({deck, active, preview, onSelect, openPi, resetPreview}) {
   const shell = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<HTMLElement | null>(null);
@@ -109,16 +147,20 @@ function NativeDeck({deck, active, preview, onSelect, openPi, resetPreview}) {
   }, []);
 
   return <div className="native-slides-shell" data-native-slides="" ref={shell}>
-    <Editor deck={deck} activeSlideId={active} initial={{slideId: active}}
+    <Editor deck={previewDeck(deck, active, preview)} activeSlideId={active} initial={{slideId: active}}
       writable={false} allowStructure={false} trackRange status="Community deck"
       navigation={undefined} agent={undefined} proposal={undefined} resolve={undefined}
       save={() => {}} retry={() => {}} reload={() => {}}
       select={onSelect} onAskPi={() => {openPi(); return '';}}/>
-    {preview !== null && stage && createPortal(
+    {preview?.html && stage && createPortal(
       <div data-native-preview="" onContextMenu={event => event.stopPropagation()}>
-        <iframe title="Pi’s custom slide view" sandbox="" referrerPolicy="no-referrer" srcDoc={preview}/>
+        <iframe title="Pi’s custom slide view" sandbox="" referrerPolicy="no-referrer" srcDoc={preview.html}/>
         <button type="button" onClick={resetPreview}>Return to published slide</button>
       </div>,
+      stage,
+    )}
+    {preview?.motion && stage && createPortal(
+      <div key={active} data-party-motion="" aria-hidden="true"/>,
       stage,
     )}
   </div>;
@@ -130,7 +172,7 @@ export function mountSlides(container: HTMLElement, options: MountOptions) {
   const ids = new Set(deck.slides.map(slide => slide.id));
   const root = createRoot(container);
   let active = deck.slides[0].id;
-  let preview: string | null = null;
+  let preview: ViewPreview | null = null;
 
   function select(id: string) {
     if (!ids.has(id) || id === active) return;
@@ -155,9 +197,9 @@ export function mountSlides(container: HTMLElement, options: MountOptions) {
   render();
   return {
     select,
-    showPreview(html: string | null) {
-      if (html === preview) return;
-      preview = html;
+    showPreview(view: ViewPreview | null) {
+      if (view === preview) return;
+      preview = view;
       render();
     },
     unmount() { root.unmount(); },

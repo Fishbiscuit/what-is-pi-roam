@@ -1,5 +1,6 @@
 import {createLocalPi} from './local-pi.js';
-import {layoutRequest, makeLayout} from './local-layout.js';
+import {makeLayout} from './local-layout.js';
+import {isViewRequest, originalView, parseViewAction, viewActions} from './view-actions.js';
 
 const allowed = new Set('article aside blockquote br div em figcaption figure footer h1 h2 h3 h4 header hr li main mark ol p section small span strong ul'.split(' '));
 
@@ -51,13 +52,16 @@ export function attachPiPanel({showPreview}) {
   const panel = get('pi-panel'), close = get('pi-close');
   const opener = get('ask-pi'), questions = get('pi-questions');
   const connect = get('pi-connect'), start = get('pi-start-local'), stop = get('pi-disconnect');
-  const layout = get('pi-layout'), layoutChoice = get('pi-layout-choice');
+  const viewTools = get('pi-view-tools'), currentView = get('pi-view-current');
+  const layoutChoice = get('pi-layout-choice'), toneChoice = get('pi-tone-choice');
+  const party = get('pi-party'), reset = get('pi-reset-view');
   const form = get('pi-chat'), prompt = get('pi-prompt'), send = get('pi-send'), log = get('pi-messages');
   const status = get('pi-status'), contextLabel = get('pi-slide-context');
   const threads = new Map();
   const views = new Map();
   let active, local, pending, previousFocus;
   let state = 'idle';
+  let viewRevision = 0;
 
   function bubble(message) {
     const block = document.createElement('div');
@@ -74,7 +78,14 @@ export function attachPiPanel({showPreview}) {
   }
 
   function drawPreview() {
-    showPreview(views.get(active?.id)?.document ?? null);
+    const view = views.get(active?.id);
+    if (!view) {
+      showPreview(null);
+      return;
+    }
+    const html = view.layout === 'original' ? null
+      : previewDocument(makeLayout(active, {type: view.layout, tone: view.tone}), active.artwork);
+    showPreview({...view, html});
   }
 
   function sync() {
@@ -85,16 +96,34 @@ export function attachPiPanel({showPreview}) {
     stop.hidden = state === 'idle';
     prompt.disabled = !!pending;
     send.disabled = !!pending || !prompt.value.trim();
-    layout.disabled = !active;
-    for (const button of questions.children) button.disabled = !!pending;
+    const view = views.get(active?.id) ?? originalView;
+    layoutChoice.value = {original: 'slide', notes: 'reading'}[view.layout] ?? view.layout;
+    toneChoice.value = view.tone;
+    const viewLabels = [layoutChoice.selectedOptions[0]?.textContent];
+    if (view.tone !== originalView.tone) viewLabels.push(toneChoice.selectedOptions[0]?.textContent);
+    if (view.motion) viewLabels.push('Motion on');
+    currentView.textContent = viewLabels.filter(Boolean).join(' · ');
+    party.setAttribute('aria-pressed', String(view.motion));
+    reset.disabled = !views.has(active?.id);
+    for (const control of [layoutChoice, toneChoice, party]) control.disabled = !active;
+    questions.hidden = state !== 'ready' || !!pending || !questions.childElementCount ||
+      !!threads.get(active?.id)?.length;
   }
 
-  function showLayout(config) {
-    const preview = makeLayout(active, config);
-    views.set(active.id, {...config, document: previewDocument(preview, active.artwork)});
+  function changeView(action) {
+    if (!active || !parseViewAction(action)) return;
+    viewRevision++;
+    const {label, patch} = viewActions[action];
+    const next = {...(views.get(active.id) ?? originalView), ...patch};
+    if (next.layout === originalView.layout && next.tone === originalView.tone && next.motion === originalView.motion) {
+      views.delete(active.id);
+    } else {
+      views.set(active.id, next);
+    }
     drawPreview();
-    status.textContent = preview.name + ' preview is open.';
-    return preview.name;
+    sync();
+    status.textContent = label;
+    return label;
   }
 
   async function loadLocal() {
@@ -126,6 +155,7 @@ export function attachPiPanel({showPreview}) {
   function open() {
     if (!panel.hidden) return;
     previousFocus = document.activeElement;
+    viewTools.open = false;
     panel.hidden = false;
     opener.setAttribute('aria-expanded', 'true');
     close.focus();
@@ -153,14 +183,11 @@ export function attachPiPanel({showPreview}) {
     status.textContent = 'Local model stopped.';
     start.focus();
   });
-  layout.addEventListener('click', () => {
-    if (active) showLayout({type: layoutChoice.value, tone: 'light'});
-  });
-  function resetPreview() {
-    views.delete(active?.id);
-    drawPreview();
-    status.textContent = 'Original slide restored.';
-  }
+  layoutChoice.addEventListener('change', () => changeView(layoutChoice.value));
+  toneChoice.addEventListener('change', () => changeView(toneChoice.value));
+  party.addEventListener('click', () => changeView(views.get(active?.id)?.motion ? 'still' : 'party'));
+  const resetPreview = () => changeView('reset');
+  reset.addEventListener('click', resetPreview);
   prompt.addEventListener('input', sync);
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -171,6 +198,8 @@ export function attachPiPanel({showPreview}) {
     const user = {role: 'user', content: text};
     const client = local;
     const turn = {};
+    const requestView = isViewRequest(text);
+    const requestRevision = viewRevision;
     pending = turn;
     prompt.value = '';
     bubble(user);
@@ -178,14 +207,21 @@ export function attachPiPanel({showPreview}) {
     status.textContent = 'Pi is thinking…';
     sync();
     try {
-      const config = layoutRequest(text, views.get(current.id));
-      const answer = config ? {text: 'I opened the ' + showLayout(config).toLowerCase() + ' preview.'}
+      const answer = requestView ? await client.chooseView(text)
         : await client.reply({slide: {id: current.id, title: current.title, body: current.body, facts: current.guide?.facts}, messages: [...thread.slice(-4), user]});
       if (local !== client) return;
-      const message = {role: 'assistant', content: answer.text || 'The local model returned an empty reply.'};
+      let content = answer.text;
+      if (requestView) {
+        const action = parseViewAction(answer.action);
+        if (!action) content = 'Try asking for the blue palette, the design board, or party motion.';
+        else if (viewRevision !== requestRevision) {
+          content = 'The slide or its view changed. Ask again to apply it.';
+        } else content = changeView(action) + '.';
+      }
+      const message = {role: 'assistant', content: content || 'The local model returned an empty reply.'};
       threads.set(current.id, [...thread, user, message].slice(-24));
       if (active.id === current.id) drawMessages();
-      if (!config) status.textContent = '';
+      status.textContent = '';
     } catch (error) {
       if (local === client) {
         drawMessages();
@@ -204,6 +240,7 @@ export function attachPiPanel({showPreview}) {
     resetPreview,
     select(page, guide) {
       if (active?.id === page.id) return;
+      viewRevision++;
       active = {...page, guide};
       contextLabel.textContent = page.title;
       prompt.value = '';
@@ -220,7 +257,6 @@ export function attachPiPanel({showPreview}) {
         });
         questions.append(button);
       }
-      questions.hidden = !questions.childElementCount;
       if (state === 'ready') status.textContent = pending ? 'Pi is finishing a reply for another slide.' : '';
       drawMessages();
       drawPreview();

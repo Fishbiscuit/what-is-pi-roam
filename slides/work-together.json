@@ -1,5 +1,5 @@
 {
   "id": "work-together",
   "title": "How this deck works.",
-  "body": "GitHub repo → GitHub Pages → your tab\nAfter an approved pull request merges, GitHub rebuilds the site and publishes the slides as JSON.\n\nThis slide + your question → Qwen in your tab\nAsk Pi downloads a small model (~300 MB). Your browser runs it on your device with WebGPU. Your chat stays in this tab."
+  "body": "Built to work with Pi\nGitHub publishes the slide files as JSON. Pi can read them and use the view controls.\n\nQwen runs in your browser\nIt can answer from this slide or change one setting, like the color or layout.\n\nTry it in your own Pi Roam\nAsk Pi to build a view beside the chat. Start with a board and give Pi a few controls it can change."
 }

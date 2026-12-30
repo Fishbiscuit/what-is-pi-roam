@@ -16,7 +16,7 @@
   display: none;
 }
 
-[data-native-slides] [data-stage]:has(> [data-native-preview]) > :not([data-native-preview]) {
+[data-native-slides] [data-stage]:has(> [data-native-preview]) > :not([data-native-preview],[data-party-motion]) {
   visibility: hidden;
 }
 [data-native-slides] [data-native-preview] {
@@ -43,6 +43,63 @@
   background: #fff;
   padding: 0 10px;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-show] [data-slide-canvas="what-is-pi-roam"] [data-object] {
+    animation: roam-reveal .48s ease-out both;
+  }
+  [data-show] [data-slide-canvas="what-is-pi-roam"] :is([data-object$="-body"],[data-object$="-logo"],[data-object$="-directions"]) {
+    animation-delay: .16s;
+  }
+  [data-show] [data-slide-canvas="how-a-session-works"] [data-object$="-artwork"] {
+    animation: roam-lift .62s .12s ease-out both;
+  }
+  [data-show] [data-slide-canvas="work-together"] [data-object$="-lane-1"],
+  [data-show] [data-slide-canvas="work-together"] [data-object$="-flow-1"],
+  [data-show] [data-slide-canvas="work-together"] [data-object$="-detail-1"] {
+    animation: roam-reveal .42s .14s ease-out both;
+  }
+  [data-show] [data-slide-canvas="work-together"] [data-object$="-lane-2"],
+  [data-show] [data-slide-canvas="work-together"] [data-object$="-flow-2"],
+  [data-show] [data-slide-canvas="work-together"] [data-object$="-detail-2"] {
+    animation: roam-reveal .42s .28s ease-out both;
+  }
+}
+
+/* A visitor explicitly turns Party motion on. Standard slideshow motion follows the device setting. */
+[data-show] [data-transition="Party"] { position: relative; overflow: hidden; }
+[data-native-slides] [data-party-motion], [data-show] [data-transition="Party"]::after {
+  content: "";
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset: 8% 5%;
+  background:
+    radial-gradient(circle at 6% 18%,#f09c78 0 6px,transparent 7px),
+    radial-gradient(circle at 14% 78%,#faca56 0 5px,transparent 6px),
+    radial-gradient(circle at 31% 7%,#579ce1 0 6px,transparent 7px),
+    radial-gradient(circle at 46% 84%,#f49aad 0 5px,transparent 6px),
+    radial-gradient(circle at 62% 12%,#32b98d 0 6px,transparent 7px),
+    radial-gradient(circle at 77% 84%,#f89865 0 7px,transparent 8px),
+    radial-gradient(circle at 88% 36%,#7d72df 0 5px,transparent 6px),
+    radial-gradient(circle at 94% 66%,#ffd975 0 7px,transparent 8px);
+  animation: roam-party 1.2s ease-out both;
+}
+
+@keyframes roam-reveal {
+  from {opacity: 0; translate: 0 12px;}
+  to {opacity: 1; translate: 0 0;}
+}
+@keyframes roam-lift {
+  from {opacity: 0; translate: -20px 22px;}
+  to {opacity: 1; translate: 0 0;}
+}
+@keyframes roam-party {
+  0% {opacity: 0; transform: translateY(-25px) scale(.88);}
+  34% {opacity: 1;}
+  100% {opacity: 0; transform: translateY(42px) scale(1.1);}
 }
 
 /* The Pi panel can leave a narrow desktop pane while the browser itself is wide. */

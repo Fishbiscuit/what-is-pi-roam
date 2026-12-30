@@ -1,3 +1,5 @@
+import {parseViewAction, viewActions} from './view-actions.js';
+
 const modelId = 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
 const weights = 'https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/32ff081fe7e4dfe4ffb167b94c66fdf11e02b8ad/';
 const modelLibrary = 'https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/146ed9cd4b4062e967b017fd2291f7106b50599f/web-llm-models/v0_2_87/base/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm';
@@ -83,6 +85,31 @@ async function reply({ slide, messages }) {
   return { text };
 }
 
+const viewInstruction = [
+  'You control exactly one setting of a slide viewer. Output just one lowercase command word.',
+  'Layouts: slide (regular slide), board (design board, canvas, Canva), poster, reading, split.',
+  'Color: light, dark, blue. Motion: party (confetti, go wild), still (stop motion).',
+  'Use reset for restoring all defaults, none for requests that do not match. Never output code or extra words.',
+  'Examples: make the page blue -> blue; make it like a pinboard -> board; turn on party motion -> party; reset the view -> reset.',
+].join(' ');
+const viewGrammar = 'root ::= ' + [...Object.keys(viewActions), 'none'].map(word => JSON.stringify(word)).join(' | ');
+
+async function chooseView(text) {
+  if (!engine) throw new Error('Load on-device Pi before asking a question.');
+  const request = typeof text === 'string' ? text.trim().slice(0, 550) : '';
+  if (!request) return {action: null};
+  const output = await engine.chat.completions.create({
+    messages: [
+      {role: 'system', content: viewInstruction},
+      {role: 'user', content: request},
+    ],
+    response_format: {type: 'grammar', grammar: viewGrammar},
+    max_tokens: 12,
+    temperature: 0,
+  });
+  return {action: parseViewAction(output?.choices?.[0]?.message?.content)};
+}
+
 self.onmessage = async ({ data }) => {
   const { id, type } = data;
   try {
@@ -91,6 +118,8 @@ self.onmessage = async ({ data }) => {
       postMessage({ id, type: 'result' });
     } else if (type === 'reply') {
       postMessage({ id, type: 'result', result: await reply(data) });
+    } else if (type === 'choose-view') {
+      postMessage({ id, type: 'result', result: await chooseView(data.text) });
     }
   } catch (error) {
     postMessage({ id, type: 'error', message: error.message });
