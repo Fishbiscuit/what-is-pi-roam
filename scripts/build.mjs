@@ -78,6 +78,30 @@ async function bundleNativeSlides() {
   return result.outputFiles;
 }
 
+async function bundlePiAgent() {
+  const {build} = await import('esbuild');
+  const result = await build({
+    absWorkingDir: root,
+    stdin: {
+      contents: [
+        "export {Agent} from '@earendil-works/pi-agent-core';",
+        "export {createAssistantMessageEventStream} from '@earendil-works/pi-ai/utils/event-stream';",
+      ].join('\n'),
+      resolveDir: root,
+      sourcefile: 'pi-agent-browser.js',
+    },
+    outfile: join(output,'vendor','pi-agent-core.js'),
+    bundle: true,
+    platform: 'browser',
+    format: 'esm',
+    target: 'es2022',
+    minify: true,
+    legalComments: 'eof',
+    write: false,
+  });
+  return result.outputFiles;
+}
+
 function copyStatic(from, to) {
   const info = lstatSync(from);
   if (info.isDirectory()) {
@@ -88,14 +112,14 @@ function copyStatic(from, to) {
   } else throw Error(`Unexpected static file type at ${from}`);
 }
 
-const nativeBundles = await bundleNativeSlides();
+const [nativeBundles, piBundles] = await Promise.all([bundleNativeSlides(), bundlePiAgent()]);
 copyStatic(site,output);
-for (const file of nativeBundles) writeFileSync(file.path,file.contents);
+const vendor = join(output,'vendor');
+mkdirSync(vendor,{recursive:true});
+for (const file of [...nativeBundles, ...piBundles]) writeFileSync(file.path,file.contents);
 const webLlm = join(root,'node_modules','@mlc-ai','web-llm');
 const browserRuntime = join(webLlm,'lib','index.js');
 if (existsSync(browserRuntime)) {
-  const vendor = join(output,'vendor');
-  mkdirSync(vendor,{recursive:true});
   cpSync(browserRuntime,join(vendor,'web-llm.js'));
   cpSync(join(webLlm,'LICENSE'),join(vendor,'web-llm.LICENSE'));
 }

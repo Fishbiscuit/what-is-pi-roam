@@ -18,7 +18,7 @@ export const introGuide = {
     source: {label: 'Lim H. shows Kin', href: 'https://x.com/limdauto/status/2135557969341268197'},
   },
   'reading-game': {
-    facts: 'Yann Dupis made a game to teach his child to read in French.\nYann’s wife asked Pi in the chat to improve the reading game.',
+    facts: 'Yann Dupis made a game to teach his child to read in French. The game was for his child. Yann’s wife improved it. She asked Pi in the chat to make changes. The slide does not give the child’s name.',
     questions: ['What did Yann build?', 'What did Yann’s wife ask Pi to do?'],
     source: {label: 'Yann Dupis’s reading game on X', href: 'https://x.com/YannDupis/status/2137065653823795584'},
   },
@@ -38,7 +38,7 @@ export const introGuide = {
     source: {label: 'Explore the Plugin Map', href: 'https://lab.fishbiscuit.me/pi-roam-map/'},
   },
   'work-together': {
-    facts: 'The deck publishes slide files as JSON so Pi can read them. GitHub Pages updates the deck after a pull request is merged.\nQwen runs in the browser and can switch prepared views.\nIn Pi Roam, ask your Pi to build a board beside the chat and give it controls it can change.',
+    facts: 'Pi runs inside this page. It reads the current slide and uses tools to change the view.\nPi sends questions to Qwen, a small model running in the browser.\nIn Pi Roam, ask Pi to build a board beside the chat and give it controls it can change.',
     questions: ['Where do Ask Pi replies run?', 'What could I build in my own Pi Roam?'],
   },
   'gh-20579892': {
